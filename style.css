@@ -1,0 +1,10 @@
+/* Settings panel */
+.st_plus_row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.st_plus_info.menu_button { margin: 2px 0; flex-shrink: 0; }
+.st_plus_unavailable { opacity: 0.5; }
+
+/* Information popups */
+.st_plus_popup { text-align: left; }
+.st_plus_popup td, .st_plus_popup th { padding: 3px 14px 3px 0; vertical-align: top; text-align: left; }
+.st_plus_popup table { margin-bottom: 8px; }
+.st_plus_popup td code { white-space: nowrap; }

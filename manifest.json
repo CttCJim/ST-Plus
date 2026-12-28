@@ -1,0 +1,17 @@
+{
+    "display_name": "ST-Plus",
+    "loading_order": -1000,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "CttCJim",
+    "version": "1.2.0",
+    "homePage": "https://github.com/CttCJim/ST-Plus",
+    "auto_update": true,
+    "minimum_client_version": "1.20.1",
+    "hooks": {
+        "activate": "onActivate",
+        "clean": "onClean"
+    }
+}
