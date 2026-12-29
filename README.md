@@ -64,8 +64,8 @@ This extension is free, and all of its features always will be. If it helps you 
 
 - [Patreon](https://www.patreon.com/CttCJim)
 - [Ko-fi](https://ko-fi.com/cttcjim)
-- Bitcoin (BTC): `bc1qvpps6u463zgkfhsvj8022q8kk2sn9gr7j7p3f2`
-- Litecoin (LTC): `ltc1qt3y5mced8ltr7686ngtf4lyge3cuxp445rwj9y`
+- Bitcoin (BTC): `bc1qjhqks79z20ymczk0fxtzg9n5j7y74usxgadm2j`
+- Litecoin (LTC): `ltc1qsrk2j7yn43q505ltf46n5jnue3fa6xcs2gzxfe`
 
 Bug reports and ideas help just as much.
 
