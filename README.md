@@ -58,6 +58,17 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHA
 
 This extension was written with the help of Claude Code.
 
+## Support the author
+
+This extension is free, and all of its features always will be. If it helps you and you'd like to support my work, you can do that here:
+
+- [Patreon](https://www.patreon.com/CttCJim)
+- [Ko-fi](https://ko-fi.com/cttcjim)
+- Bitcoin (BTC): `bc1qvpps6u463zgkfhsvj8022q8kk2sn9gr7j7p3f2`
+- Litecoin (LTC): `ltc1qt3y5mced8ltr7686ngtf4lyge3cuxp445rwj9y`
+
+Bug reports and ideas help just as much.
+
 ## License
 
 AGPL-3.0, the same as SillyTavern. See [LICENSE](LICENSE).
