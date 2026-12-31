@@ -13,8 +13,9 @@
  *   2. The first request for the character list is answered with the saved one. Without a usable saved
  *      list, the real request is sent right away, while the other extensions are still loading.
  *   3. When SillyTavern is ready and the first chat has opened, the current list is requested, applied and
- *      saved for next time. While the server builds the list, it answers nothing else, so asking sooner
- *      would hold up the first chat (see waitForFirstChat).
+ *      saved for next time. To build the list, the server queues the file reads for all cards at once. A
+ *      card opened meanwhile waits behind them, so asking sooner would hold up the first chat (see
+ *      waitForFirstChat).
  *
  * SillyTavern has no event for supplying the list, so this puts a function in front of window.fetch().
  *

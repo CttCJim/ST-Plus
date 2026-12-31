@@ -42,7 +42,7 @@ Seconds until the first card in the list is open, when it is clicked as soon as 
 | Card open, counted from page load | 6.0–6.2 | 4.1–4.2 | 3.4–3.5 |
 | Same, with the browser slowed 4 times | 7.7–8.3 | 7.4–7.5 | 7.0–7.1 |
 
-While the server builds the current list, it answers nothing else. In 1.2.0 that held up the first card. In 1.2.1 it can still hold up a card that is opened during the refresh: a first click 5.5 seconds after the list appeared took 0.55–0.63 s.
+To build the current list, the server queues the file reads for all cards at once, so a card opened meanwhile waits behind them. In 1.2.0 that held up the first card. In 1.2.1 it can still hold up a card that is opened during the refresh: a first click 5.5 seconds after the list appeared took 0.55–0.63 s.
 
 **Setup:** the same generated library and computer, SillyTavern 1.20.2, Chrome controlled by a script, and one other extension installed. Three or four loads each at normal speed, two each when slowed. Compare only within a row, because the computer's speed varied between runs. A slower device or server wasn't tested.
 
