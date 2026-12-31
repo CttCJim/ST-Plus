@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1
+
+- Quick start: the refresh of the character list now waits until the first chat has opened, or for 5 seconds if none is opened. Before, it could hold up opening the first card.
+- Added the time until the first card is open to the [benchmarks](docs/benchmarks.md#first-card)
+- Tested with SillyTavern 1.20.2
+
 ## 1.2.0
 
 First public release.

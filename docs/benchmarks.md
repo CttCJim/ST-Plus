@@ -26,11 +26,25 @@ Seconds until the loading screen closes, with `lazyLoadCharacters: true` and 12 
 | Same computer (3 loads each) | 4.0–4.1 | 2.6–2.8 |
 | 60 ms added to every request (2 loads each) | 13.5–14.1 | 9.4–9.6 |
 
-The current character list arrived 1.2–2.2 seconds after the page was ready.
+These were measured with ST-Plus 1.2.0, where the current character list arrived 1.2–2.2 seconds after the page was ready. Since 1.2.1 it is requested once the first chat has opened, or after 5 seconds.
 
 Where the time goes without quick start, on the same computer: SillyTavern's own files and settings take about 1.5 s, starting the extensions 1–1.5 s, and the character list 1–2 s. The list alone took 7 s on the first start with a new library, before the server had filled its cache. Quick start removes the wait for the list, whatever its length, and shortens the wait for extensions. It can't affect what happens before extensions start.
 
 The times come from marks added to SillyTavern's start-up code by a test proxy, which slows every load a little.
+
+## First card
+
+Seconds until the first card in the list is open, when it is clicked as soon as the list appears.
+
+| | Quick start off | Quick start, 1.2.0 | Quick start, 1.2.1 |
+|---|---|---|---|
+| Wait after the click | 0.20–0.23 | 0.91–0.97 | 0.19–0.22 |
+| Card open, counted from page load | 6.0–6.2 | 4.1–4.2 | 3.4–3.5 |
+| Same, with the browser slowed 4 times | 7.7–8.3 | 7.4–7.5 | 7.0–7.1 |
+
+While the server builds the current list, it answers nothing else. In 1.2.0 that held up the first card. In 1.2.1 it can still hold up a card that is opened during the refresh: a first click 5.5 seconds after the list appeared took 0.55–0.63 s.
+
+**Setup:** the same generated library and computer, SillyTavern 1.20.2, Chrome controlled by a script, and one other extension installed. Three or four loads each at normal speed, two each when slowed. Compare only within a row, because the computer's speed varied between runs. A slower device or server wasn't tested.
 
 ## Reading the results
 

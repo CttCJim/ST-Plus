@@ -8,7 +8,7 @@ A [SillyTavern](https://github.com/SillyTavern/SillyTavern) extension by CttCJim
 
 | Feature | What it does |
 |---|---|
-| **Quick start** | Opens SillyTavern with the character list from your last visit, then refreshes it in the background. |
+| **Quick start** | Opens SillyTavern with the character list from your last visit, then refreshes it in the background once your first chat has opened. |
 | **Fast tag bar** | Speeds up the tag filter bar, which SillyTavern redraws on every list refresh. |
 
 Both are on by default. To change them, open **Extensions > ST-Plus**. Changes apply immediately, except that quick start helps from the second visit in each browser. The info button next to each feature explains it and shows its tested impact.
@@ -43,10 +43,10 @@ To uninstall, open **Extensions > Manage extensions** and delete ST-Plus.
 ## Limitations
 
 - Quick start uses the saved character list only with `performance.lazyLoadCharacters: true` in `config.yaml`. Without it, only the faster loading of extensions remains.
-- With quick start, changes made on another device appear a few seconds after the page opens.
+- With quick start, changes made on another device appear a few seconds after the page opens. A card opened during that refresh can take about half a second longer.
 - With a group open, part of the group tag bar isn't sped up. The Manage Tags window isn't affected.
 - Quick start replaces the browser's `fetch` function while it is on, to answer the first request for the character list. This can conflict with other extensions that do the same.
-- ST-Plus relies on parts of SillyTavern that can change between versions. It was tested with 1.20.1.
+- ST-Plus relies on parts of SillyTavern that can change between versions. It was tested with 1.20.1 and 1.20.2.
 
 ## Troubleshooting
 

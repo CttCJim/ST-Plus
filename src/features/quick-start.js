@@ -12,7 +12,9 @@
  *      It also asks the browser to fetch the files of all other extensions (see extension-files.js).
  *   2. The first request for the character list is answered with the saved one. Without a usable saved
  *      list, the real request is sent right away, while the other extensions are still loading.
- *   3. When SillyTavern is ready, the current list is requested, applied and saved for next time.
+ *   3. When SillyTavern is ready and the first chat has opened, the current list is requested, applied and
+ *      saved for next time. While the server builds the list, it answers nothing else, so asking sooner
+ *      would hold up the first chat (see waitForFirstChat).
  *
  * SillyTavern has no event for supplying the list, so this puts a function in front of window.fetch().
  *
@@ -36,6 +38,9 @@ const CARD_URL = '/api/characters/get';
 // Character requests that don't change any card
 const READ_ONLY_URLS = new Set([LIST_URL, CARD_URL, '/api/characters/chats', '/api/characters/export']);
 
+/** How long the refresh waits for the user to open a chat, in milliseconds. */
+const MAX_REFRESH_DELAY = 5000;
+
 const storage = localforage.createInstance({ name: 'ST-Plus', storeName: 'character_list' });
 // Accounts on the same server share the browser's storage, so each has its own entry
 const storageKey = () => getCurrentUserHandle();
@@ -52,6 +57,8 @@ let outdated = false;
 let chatNamesPending = false;
 /** Goes up with every request that changes cards, to notice changes during a refresh. */
 let changes = 0;
+/** A chat has been opened since the page was loaded. */
+let chatOpened = false;
 /** The user has opened a card that no longer exists. */
 let missingCardOpened = false;
 /** @type {Promise<void>|null} */
@@ -59,6 +66,7 @@ let refreshing = null;
 
 const post = url => originalFetch(url, { method: 'POST', headers: getRequestHeaders(), body: '{}' });
 const jsonResponse = text => new Response(text, { headers: { 'Content-Type': 'application/json' } });
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const warn = (message, error) => console.warn(`[ST-Plus] ${message}`, error);
 
 async function fetchGroups() {
@@ -147,13 +155,21 @@ async function applyList(list) {
     printCharactersDebounced();
 }
 
+/** Waits until the first chat has opened, or for MAX_REFRESH_DELAY if the user opens none. */
+async function waitForFirstChat() {
+    const deadline = performance.now() + MAX_REFRESH_DELAY;
+    const canWait = () => enabled && outdated && !missingCardOpened && !chatOpened;
+    while (canWait() && (isChatLoading || performance.now() < deadline)) await sleep(100);
+}
+
 async function refresh() {
+    await waitForFirstChat();
     while (outdated) {
         const changesBefore = changes;
         const response = await post(LIST_URL);
         if (!response.ok) throw new Error(`Character list: ${response.status}`);
         const list = await response.text();
-        while (outdated && isBusy() && !missingCardOpened) await new Promise(resolve => setTimeout(resolve, 500));
+        while (outdated && isBusy() && !missingCardOpened) await sleep(500);
         if (!outdated) return; // SillyTavern has loaded the list itself
         if (changes !== changesBefore) continue; // a card was changed after the server built this list
         outdated = false;
@@ -247,6 +263,8 @@ export const quickStart = {
             preparedAnswer = prepareAnswer();
             preparedAnswer.catch(() => { }); // handled where the answer is used
             preloadExtensionFiles();
+            // Without a chat id, a chat was closed
+            eventSource.on(event_types.CHAT_CHANGED, chatId => { if (chatId) chatOpened = true; });
             eventSource.on(event_types.APP_READY, () => {
                 if (enabled) rememberExtensionFiles();
                 refreshOnce();
