@@ -2,7 +2,7 @@
 
 A [SillyTavern](https://github.com/SillyTavern/SillyTavern) extension by CttCJim that makes large libraries start and respond faster. Each feature has its own switch.
 
-**ST-Plus is temporary.** Speed fixes for SillyTavern itself are proposed in [#6601](https://github.com/SillyTavern/SillyTavern/pull/6601) and [#6602](https://github.com/SillyTavern/SillyTavern/pull/6602). As such fixes are released, the matching features will be removed here.
+**ST-Plus is temporary.** Speed fixes for SillyTavern itself are proposed in [#6601](https://github.com/SillyTavern/SillyTavern/pull/6601), [#6602](https://github.com/SillyTavern/SillyTavern/pull/6602) and [#6670](https://github.com/SillyTavern/SillyTavern/pull/6670). As such fixes are released, the matching features will be removed here.
 
 ## Features
 
